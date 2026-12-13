@@ -232,10 +232,10 @@ pub fn run(
     // USB haptics (ported from larpcity/larp #1525/#1380/#1672): hooks into
     // the title before it runs, and their release when `run` returns.
     larp_hle::modules::gameinput::install_dualsense_triggers();
-    +    // Reserve a virtual-only cushion below 4 GiB before the host D3D12 device
-+    // (e.g. AMD `amdxc64.dll`) is created, so the title's 32-bit descriptor
-+    // heap reservation always fits (from larpcity/larp).
-+    larp_hle::modules::xmem::reserve_low4g_cushion();
+        // Reserve a virtual-only cushion below 4 GiB before the host D3D12 device
+   // (e.g. AMD `amdxc64.dll`) is created, so the title's 32-bit descriptor
+   // heap reservation always fits (from larpcity/larp).
+    larp_hle::modules::xmem::reserve_low4g_cushion();
     struct PadReleaseGuard;
     impl Drop for PadReleaseGuard {
         fn drop(&mut self) {
