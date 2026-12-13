@@ -110,7 +110,7 @@ pub fn reserve_low4g_cushion() {
     for mb in [512usize, 384, 256] {
         // SAFETY: reserves virtual address space only (no commit); the
         // parameter points at `requirements`, which outlives the call.
-        let mut at = unsafe {
+        let at = unsafe {
             VirtualAlloc2(
                 GetCurrentProcess(),
                 std::ptr::null(),
